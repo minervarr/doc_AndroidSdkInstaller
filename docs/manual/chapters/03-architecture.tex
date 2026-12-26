@@ -1,9 +1,14 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Architecture}
 
-The project is two independent Python files that use only the standard library, plus PyGObject for the window.
+The project has two parts. The \emph{core} is a C++20 library in \texttt{src\_AndroidSdkInstaller} (no user interface,
+no library but the C++ standard library and POSIX; \texttt{libcurl} only for the optional HTTPS transport). The
+\emph{developer front ends} are two Python programs in \texttt{test\_AndroidSdkInstaller/tools}: the setup program and the
+window (PyGObject). The original Python core is kept in \texttt{test\_AndroidSdkInstaller/reference\_python} as the oracle that
+the conformance tests compare the C++ core with, and the Python front ends still import it.
 
-\section{The Setup Program}
+\section{The Core}
+Functions below exist with the same behaviour in C++ (\texttt{sdk::fetch\_manifest}, \texttt{sdk::load\_archives}, \texttt{sdk::resolve}, \texttt{sdk::download}, \texttt{sdk::install}, \texttt{sdk::write\_env}, \texttt{sdk::java\_details}) and in the Python reference.
 \begin{description}
   \item[Manifest] \texttt{fetch\_manifest} downloads \texttt{repository2-3.xml} from Google, caches it for 24 hours,
     and \texttt{load\_archives} keeps the Linux packages that match the processor (x86-64 or aarch64).

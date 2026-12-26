@@ -57,6 +57,8 @@
 
 \section{doc\_AndroidSdkInstaller: documentation repository}\label{doc_androidsdkinstaller-documentation-repository}
 
+PORT 2026-12-26: the core is now C++20 in src\_AndroidSdkInstaller (include/android\_sdk, src/, CMakeLists.txt). The Python core android\_sdk\_core.py moved to test\_AndroidSdkInstaller/reference\_python/ and is the oracle of the conformance tests; the Python CLI and GTK window stay in test\_AndroidSdkInstaller/tools as developer front ends. Tests: ctest in test\_AndroidSdkInstaller (15 tests). See docs/manual chapters 03 and 05 and src\_AndroidSdkInstaller/ESSENCE.tex.
+
 REFACTOR 2026-12-26 (Minervarr philosophy): src\_AndroidSdkInstaller now holds ONLY the UI-free core android\_sdk\_core.py
 (manifest, resolve, download, verify, extract, env.sh, JDK detection) plus LICENSE and ESSENCE.tex. The CLI
 (android\_sdk\_setup.py) and the GTK window (android\_sdk\_gui.py) moved to test\_AndroidSdkInstaller/tools/; the PKGBUILD stays in

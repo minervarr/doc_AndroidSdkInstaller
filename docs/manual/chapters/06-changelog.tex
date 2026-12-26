@@ -1,6 +1,17 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Changelog}
 
+\section{2026-12-26: C++ core}
+\begin{itemize}
+  \item The core was ported from Python to C++20 (\texttt{src\_AndroidSdkInstaller}). Same behaviour, with these differences:
+    \texttt{print} became \texttt{sdk::Events} callbacks, \texttt{SystemExit} became \texttt{sdk::ResolveError} (same message),
+    and a manifest package without a \texttt{path} attribute or with a non-numeric size is skipped or reported
+    (\texttt{sdk::ManifestError}) instead of crashing.
+  \item The XML reader is the project's own (about 250 lines); SHA-1 is its own; extraction still runs \texttt{unzip} or \texttt{bsdtar}
+    (a plain zip reader would lose the NDK symlinks), behind the interface \texttt{sdk::Unzipper}.
+  \item The Python core moved to \texttt{test\_AndroidSdkInstaller/reference\_python/android\_sdk\_core.py} and is the oracle of the conformance tests.
+\end{itemize}
+
 \section{2026-12-19}
 \begin{itemize}
   \item Added this manual in \texttt{docs/manual}.
