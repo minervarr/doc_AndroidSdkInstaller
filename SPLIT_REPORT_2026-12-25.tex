@@ -1,0 +1,33 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{AndroidSdkInstaller: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA SdkNdkAndroidInstaller (prefijo SNI) - original: ~/code/minervarr/sdkNdkAndroidInstaller (remoto minervarr/sdkNdkAnddHlpr)
+==============================================================
+1. ARBOL Y CONTEOS (1 commit "initial import", autor nava)
+src_SdkNdkAndroidInstaller  (android_sdk_gui.py, android_sdk_setup.py, packaging/arch/PKGBUILD, .gitignore - 4 ficheros)
+doc_SdkNdkAndroidInstaller  (docs/manual: main.tex, 6 capitulos, latexmkrc, README.tex, refs.bib; AGENTS.md, CLAUDE.md, .gitignore - 13 ficheros)
+test_SdkNdkAndroidInstaller (CMakeLists.txt, tests/compile_check.py, tests/cli_check.py, .gitignore - 4 ficheros)
+Original: 16 ficheros rastreados. EXCLUIDOS: git_wrapper (binario de 270 KB rastreado por error) y __pycache__/android_sdk_gui.cpython-314.pyc (compilado rastreado). Ambos declarados en AGENTS.md de doc_.
+
+2. DECISIONES
+- LICENSE: el original NO tiene (el PKGBUILD dice license=('custom'), la cabecera SPDX dice AGPL-3.0-or-later); no se invento LICENSE.
+- .gitignore del original repartido: src_ (pycache, salidas de makepkg), doc_ (docs/manual/build).
+- CMake test_: SNI_SRC_DIR (FATAL_ERROR si faltan los .py, probado con /nonexistent), SNI_DOC_DIR (solo aviso).
+
+3. TABLA DE PRUEBAS
+LINEA BASE (_scratch/orig_SdkNdkAndroidInstaller): el original NO tiene ctest ni pytest. Comprobaciones del propio programa: py_compile rc 0; android_sdk_gui.py --self-test -> "self-test ok: 12 packages, 2 stable platforms, 3 stable build-tools" rc 0; --help de ambos rc 0.
+REPARTO (ctest, 3 corridas iguales): sdk_installer_compile Passed, sdk_installer_gui_self_test Passed (el --self-test del propio programa), sdk_installer_cli_help Passed. 3 tests NUEVOS (declarado), sin diferencias en lo que el original comprobaba.
+NO comprobado: la descarga real de SDK/NDK, la ventana GTK (no hay GTK/pantalla en la prueba), makepkg del PKGBUILD.
+Manual (latexmk -lualatex en copia privada): original rc 0, 13 paginas; doc_ rc 0, 13 paginas.
+
+4. CAMBIOS EN ORIGINAL/CONSUMIDORES
+- PKGBUILD usa "$startdir/../.." como raiz del codigo: valido dentro de src_ (misma ruta relativa). url= apunta al remoto antiguo sdkNdkAndroidInstaller (el remoto real es sdkNdkAnddHlpr): no se cambio, a confirmar.
+5. NO CLASIFICADO: scratch en _scratch/{orig_SdkNdkAndroidInstaller,b_Sdk*,bf_SdkNdkAndroidInstaller,doc_run_Sdk}.
+
+\end{Verbatim}
+\end{document}
